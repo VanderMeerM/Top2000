@@ -30,8 +30,6 @@ require('../connect_db.php');
     $allHits= "SELECT * FROM Top2000_$current_year";
     $all_query = mysqli_query($connection, $allHits);
     $array_query = mysqli_fetch_all($all_query, MYSQLI_ASSOC);
-print_r($array_query);
-
 
 echo '
 <form method="post">
