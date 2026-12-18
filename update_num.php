@@ -23,7 +23,7 @@ naar de database van het huidige jaar. *
 <p>';
 
 
-require('connection.php');
+require('../connection_db.php');
 
     $allHits= "SELECT * FROM Top2000_$current_year";
     $all_query = mysqli_query($connection, $allHits);
