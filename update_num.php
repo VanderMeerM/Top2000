@@ -23,6 +23,7 @@ naar de database van het huidige jaar. *
 <p>';
 
 $current_year = date('Y');
+$previous_year = $current_year - 1;
 
 require('../connect_db.php');
 
