@@ -22,6 +22,7 @@ naar de database van het huidige jaar. *
 * Houd er rekening mee dat bij sommige titels <i>(Albumversie)</i> is toegevoegd, waardoor er geen notering wordt gevonden. 
 <p>';
 
+$current_year = date('Y');
 
 require('../connect_db.php');
 
