@@ -23,13 +23,14 @@ naar de database van het huidige jaar. *
 <p>';
 
 $current_year = date('Y');
-echo $previous_year = $current_year - 1;
+$previous_year = $current_year - 1;
 
 require('../connect_db.php');
 
     $allHits= "SELECT * FROM Top2000_$current_year";
     $all_query = mysqli_query($connection, $allHits);
     $array_query = mysqli_fetch_all($all_query, MYSQLI_ASSOC);
+print_r($array_query);
 
 
 echo '
