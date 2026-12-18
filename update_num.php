@@ -22,14 +22,15 @@ naar de database van het huidige jaar. *
 * Houd er rekening mee dat bij sommige titels <i>(Albumversie)</i> is toegevoegd, waardoor er geen notering wordt gevonden. 
 <p>';
 
-$current_year = date('Y');
-$previous_year = $current_year - 1;
 
 require('../connect_db.php');
 
     $allHits= "SELECT * FROM Top2000_$current_year";
     $all_query = mysqli_query($connection, $allHits);
     $array_query = mysqli_fetch_all($all_query, MYSQLI_ASSOC);
+
+    $current_year = date('Y');
+    $previous_year = $current_year - 1;
 
 echo '
 <form method="post">
