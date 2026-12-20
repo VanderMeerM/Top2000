@@ -56,7 +56,8 @@ echo '
     $update_query = mysqli_query($connection, $update_not_ly);
    }
 */
-      $update_not_ly = "UPDATE Top2000_$current_year SET Notering_ly =1 where Notering = 1";
+      $update_not_ly = "UPDATE Top2000_$current_year SET Notering_ly =
+      (SELECT Notering FROM Top2000_' . $previous_year . ' WHERE Titel = 'Piano Man') where Notering = 2";
 
        $update_query = mysqli_query($connection, $update_not_ly);
 
