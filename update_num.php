@@ -25,7 +25,7 @@ naar de database van het huidige jaar. *
 
 require('../connect_db.php');
 
-$current_year = date('Y');
+    $current_year = date('Y');
     $previous_year = $current_year - 1;
 
     $allHits= "SELECT * FROM Top2000_$current_year";
@@ -33,7 +33,6 @@ $current_year = date('Y');
     $array_query = mysqli_fetch_all($all_query, MYSQLI_ASSOC);
 
    
-
 echo '
 <form method="post">
 
@@ -42,7 +41,7 @@ echo '
 
  if (isset($_POST['update'])) {
 
-  
+/*  
    for ($i=0; $i < sizeof($array_query); $i++) {
         $update_not_ly = "UPDATE Top2000_$current_year SET Notering_ly =";
         $update_not_ly .= ' (SELECT Notering FROM Top2000_' . $previous_year . ' WHERE Titel = "';
@@ -55,8 +54,13 @@ echo '
         $update_not_ly .=  $array_query[$i]['Notering'];
    
     $update_query = mysqli_query($connection, $update_not_ly);
+   }
+*/
+      $update_not_ly = "UPDATE Top2000_$current_year SET Notering_ly =1 where Notering = 1";
 
-   }};
+       $update_query = mysqli_query($connection, $update_not_ly);
+
+   };
 
    echo '</form>';
    
