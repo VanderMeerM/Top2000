@@ -40,6 +40,15 @@ justify-content: center;
 .btn_container input {
     margin: 0 2%;
 }
+
+#current_year {
+text-align: center;
+margin: 2% auto;
+color: var(--red);
+font-weight: bold;
+font-size: larger;
+font-family: Arial, Helvetica, sans-serif;
+}
      
   form {
     margin: 20px;
