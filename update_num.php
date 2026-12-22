@@ -50,7 +50,7 @@ echo '
    $notering = $array_query[$i]['Notering'];
    $query_crits = "SELECT Notering FROM Top2000_$previous_year WHERE Titel = '$title' AND Artiest = '$artist' AND Jaar = $year";
 
-    /*
+    /* OLD
         $update_not_ly = "UPDATE Top2000_$current_year SET Notering_ly =";
         $update_not_ly .= ' (SELECT Notering FROM Top2000_' . $previous_year . ' WHERE Titel = "';
         $update_not_ly .=  trim($array_query[$i]['Titel']);
@@ -64,20 +64,14 @@ echo '
     $update_query = mysqli_query($connection, $update_not_ly);
    }
 */
-     // $update_trim = "UPDATE Top2000_$previous_year SET Artiest = '$artist'";
-     // (SELECT Notering FROM Top2000_$previous_year WHERE Titel = '$title' AND Artiest = '$artist' AND Jaar = $year) WHERE Notering = $notering";
-
 
       $update_not_ly = "UPDATE Top2000_$current_year SET Notering_ly =
       ($query_crits) WHERE Notering = $notering";
 
-      // $select_ly = "SELECT * from Top2000_$previous_year WHERE Titel = 'Piano Man'";
-     // (SELECT Notering FROM Top2000_' . $previous_year . ' WHERE Titel = 'Piano Man')";
 
-       $update_query = mysqli_query($connection, $update_not_ly);
+//       $update_query = mysqli_query($connection, $update_not_ly);
 
-     //  print_r($update_query);
-        
+       
 
   };
 
