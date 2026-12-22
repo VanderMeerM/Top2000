@@ -12,6 +12,10 @@
 
 <?php
 
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ERROR);
+
 require ('../connect_db.php');
 
 if (date('m') == 12) {
@@ -108,15 +112,12 @@ if ($results == 0 ) {
 
 else {
 
-
-echo '
-<div class="table_container">'; 
-
 if ($results > 1 && $results < 2000)  {
     echo '<div id="results">Aantal resultaten: ' . $results . '</div>';
         }
 
 echo '
+<div class="table_container">
 <table>
 <tr>
 <th class="width_cell">Nr.</th>';
