@@ -12,9 +12,11 @@
 
 <?php
 
+/*
 ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ERROR);
+*/
 
 require ('../connect_db.php');
 
@@ -26,7 +28,6 @@ else {
 };
 
 $previous_year = $current_year - 1; 
-
 
 $uniqueYears = "SELECT DISTINCT Jaar from Top2000_$current_year ORDER BY Jaar ASC";
 $showYears = mysqli_query($connection, $uniqueYears);
@@ -57,22 +58,24 @@ while ($row = mysqli_fetch_array($showYears)) {
     echo '<option value=' . $row[0] . '>' . $row[0] . '</option>';
 }
 
-?>
+echo '
 </select>
 </form>
 
 </div>
 </div>
 
-<br><br>
-<form action="./" method="post">
+<div id="current_year"> Top 2000 '. $current_year .' </div>
+
+<form action= "./" method= "post">
 
   <div class="btn_container">
-  <input type="submit" value='Toon gehele lijst' id="all_results" name="all_results"><br><br> 
+  <input type="submit" value="Toon gehele lijst" id="all_results" name="all_results"><br><br> 
  <input  type="submit"value="(Op)nieuw in de Top 2000" id="newhits" name="newhits"><br>
 </div>
-</form>
+</form>';
 
+?>
 
 
 <?php 
@@ -121,7 +124,7 @@ echo '
 <table>
 <tr>
 <th class="width_cell">Nr.</th>';
-//<th> In ' . $current_year-1 . ' </th>
+
 echo '<th>Titel</th>
 <th>Artiest</th>
 <th>Jaar</th>
@@ -140,13 +143,13 @@ while ($row = mysqli_fetch_assoc($showAllHits)) {
   }
 
   else if ($top_notering > $notering_last_year) {
-    $arrow = '&#8595 (-'. $top_notering-$notering_last_year . ')';
-    $arrow = '<span style="color:red">&#8595 (-'. $top_notering-$notering_last_year . ')</span>';
+    $arrow = '&#8595 '. $top_notering-$notering_last_year . '';
+    $arrow = '<span style="color:red">&#8595 '. $top_notering-$notering_last_year . '</span>';
 
   }
   else if ($top_notering < $notering_last_year) {
-   $arrow = '&#8593 (+'. (($top_notering-$notering_last_year) * -1) . ')';
-    $arrow = '<span style="color:green">&#8593 (+'. (($top_notering-$notering_last_year) * -1) . ')</span>';
+   $arrow = '&#8593 '. (($top_notering-$notering_last_year) * -1) . '';
+    $arrow = '<span style="color:green">&#8593 '. (($top_notering-$notering_last_year) * -1) . '</span>';
   }
   else {
     $arrow='-';
@@ -170,7 +173,7 @@ echo '
 <td>'.$top_notering. '  ' . $arrow . '</td>
 <td>'.$top_title. '</td> 
 <td>'.$top_artist. '</td> 
-<td>'.$top_year. '</td> 
+<td style="text-align: center;">'.$top_year. '</td> 
 <td> <a target="_blank" href="https://www.youtube.com/results?search_query= '. $top_title . '+' .$top_artist. '"><img src="./YouTube.png"></a></td> 
 </tr>';
 
