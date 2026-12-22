@@ -38,6 +38,8 @@ $showYears = mysqli_query($connection, $uniqueYears);
 
 <div class="segment">
 
+<div id="top"></div>
+
 <form action="./" method="post">
   <label for="notering">Ga direct naar een notering</label><br>
   <input type="number" id="notering" min=1 max= 2000 placeholder = '1-2000' name="notering"><br><br>
@@ -179,13 +181,25 @@ echo '
 
 
 }
+}
 
 echo '
 </table>
-</div>';
-}
+</div>
 
-?>
+ <div id="arrow_up">↑</div>
+ <div style="margin: 2%;"></div>
     
 </body>
-</html>
+</html>';
+
+?>
+
+<script>
+ document.getElementById('arrow_up').addEventListener('click', () => {
+
+  document.getElementById('top').scrollIntoView({behavior: 'smooth'});
+   
+});
+</script> 
+

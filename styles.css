@@ -102,6 +102,15 @@ th, td {
    width: 70px;
 }
 
+#arrow_up {
+   color: red;
+    position: fixed;
+    cursor: pointer;
+    bottom: 0%;
+    width: 100%;
+    font-size: xx-large;
+    }
+
 @media (max-width: 600px) {
 
  .segment {
