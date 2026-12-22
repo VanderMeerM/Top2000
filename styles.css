@@ -103,7 +103,7 @@ th, td {
 }
 
 #arrow_up {
-   color: red;
+   color: var(--red);
     position: fixed;
     cursor: pointer;
     bottom: 0%;
