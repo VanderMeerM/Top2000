@@ -136,6 +136,8 @@ while ($row = mysqli_fetch_assoc($showAllHits)) {
    
   $top_notering = $row['Notering'];
   $notering_last_year = $row['Notering_ly'];
+  // titel filteren op '(Albumversie)'...
+
   $top_title = $row['Titel'];
   $top_artist = $row['Artiest'];
   $top_year = $row['Jaar'];

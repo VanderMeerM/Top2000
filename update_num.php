@@ -12,10 +12,12 @@ echo '
 <u>Uitleg </u> 
 <p>
 <ol>
-<li>Importeer de database (bijv. vanuit het Excel-bestand op de website van Top2000. <br>
-<strong>Denk om de rechte aanhalingstekens bij het importeren en zorg dat de titel- en artiestenkolom "getrimt" zijn!</strong><br>
-Voor kolommen zie jaren v.a. 2026)</li>
-<li>Voeg daarin de kolommen <i>Notering_ly</i> toe en stel kolom <i>Notering</i> in als (Auto Increment).  
+<li>Importeer de database (bijv. vanuit het Excel-bestand op de website van Top2000. </li>
+<li>Vervang de rechte aanhalingstekens door ` in woorden als <i>don`t, haven`t, you`ve, you`re en that`s</i></li>
+<li>Zorg er daarnaast voor dat de titel- en artiestenkolom "getrimt" zijn!<br>
+(voor kolommen zie jaren v.a. 2026)</li>
+<li>Voeg de kolom <i>Notering_ly</i> toe en stel kolom <i>Notering</i> in als (Auto Increment).  
+
 <li> Druk op de knop hieronder om de noteringen uit het jaar ervoor op te halen en weg te schrijven <br>
 naar de database van het huidige jaar. *
 </ol>
@@ -32,7 +34,7 @@ require('../connect_db.php');
     $all_query = mysqli_query($connection, $allHits);
     $array_query = mysqli_fetch_all($all_query, MYSQLI_ASSOC);
 
-  /* 
+ 
 echo '
 <form method="post">
 
@@ -41,7 +43,7 @@ echo '
 
  if (isset($_POST['update'])) {
 
- */
+
    for ($i=0; $i < sizeof($array_query); $i++) {
 
    $title = trim($array_query[$i]['Titel']);
@@ -74,6 +76,6 @@ echo '
        
 
   };
-
-  //echo '</form>';
+ }
+echo '</form>';
    
